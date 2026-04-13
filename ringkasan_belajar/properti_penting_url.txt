@@ -1,0 +1,20 @@
+| Properti       | Tipe     | Fungsi                 | Contoh Hasil                           |
+| -------------- | -------- | ---------------------- | -------------------------------------- |
+| `pathname`     | property | Ambil path URL         | `/api`                                 |
+| `searchParams` | object   | Menyimpan query        | `{ nama: "ripal" }`                    |
+| `.get()`       | method   | Ambil value dari query | `"ripal"`                              |
+| `href`         | property | URL lengkap            | `http://localhost:3000/api?nama=ripal` |
+| `host`         | property | host + port            | `localhost:3000`                       |
+| `protocol`     | property | protokol URL           | `http:`                                |
+
+🧠 Yang PALING SERING DIPAKAI (Fokus Kamu)
+
+Sebagai backend pemula, cukup fokus ke ini dulu:
+
+pathname
+searchParams.get()
+
+👉 Ini sudah cukup untuk bikin API dasar
+
+🎯 Ringkasan Super Singkat
+req.url → new URL() → pathname + searchParams → response

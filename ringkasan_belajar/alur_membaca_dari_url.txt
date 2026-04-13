@@ -1,0 +1,27 @@
+| No | Tahapan                | Kode                                      | Penjelasan                          |
+| -- | ---------------------- | ----------------------------------------- | ----------------------------------- |
+| 1  | Import module          | `import { URL } from "url";`              | Mengambil class `URL` dari Node.js  |
+| 2  | Ambil URL dari request | `req.url`                                 | URL mentah dari client              |
+| 3  | Ubah jadi object       | `const myUrl = new URL(req.url, baseURL)` | Supaya URL bisa diproses            |
+| 4  | Ambil path             | `myUrl.pathname`                          | Untuk routing (`/api`, `/produk`)   |
+| 5  | Ambil query            | `myUrl.searchParams.get("key")`           | Untuk ambil data (`nama`, `barang`) |
+| 6  | Gunakan di logic       | `if (pathname === "...")`                 | Menentukan response                 |
+
+import { URL } from "url";
+
+export function handleRoutes(req, res) {
+  const myUrl = new URL(req.url, `http://${req.headers.host}`);
+  const pathname = myUrl.pathname;
+
+  if (pathname === "/produk" && req.method === "GET") {
+    const barang = myUrl.searchParams.get("barang");
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({
+      message: `Kamu mencari ${barang || "tidak ada"}`
+    }));
+  } else {
+    res.writeHead(404);
+    res.end("Not Found");
+  }
+}
